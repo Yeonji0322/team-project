@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * DAO interface for Browse Tutors Use Case
  */
-public interface BrowseTutorsUserDataAccessInterface {
+public interface BrowseTutorsDataAccessInterface {
 
     /**
      * Returns a list of all tutors in the database
