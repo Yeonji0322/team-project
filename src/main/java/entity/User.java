@@ -28,6 +28,8 @@ public class User {
         return password;
     }
 
+    public ArrayList<Tutor> getSavedTutors() {return saved_tutors;}
+
     public void addSavedTutor(Tutor tutor) {this.saved_tutors.add(tutor);}
 
     // still need to add remove saved tutor!
