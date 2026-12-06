@@ -11,19 +11,19 @@ import java.util.HashMap;
  * Interactor for Browse Tutors Use Case
  */
 public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
-    private final BrowseTutorsUserDataAccessInterface browseTutorsUserDataAccessObject;
+    private final BrowseTutorsDataAccessInterface browseTutorsDataAccessObject;
     private final BrowseTutorsOutputBoundary browseTutorsPresenter;
 
-    public BrowseTutorsInteractor(BrowseTutorsUserDataAccessInterface browseTutorsUserDataAccessObject,
+    public BrowseTutorsInteractor(BrowseTutorsDataAccessInterface browseTutorsUserDataAccessObject,
                                   BrowseTutorsOutputBoundary browseTutorsPresenter) {
-        this.browseTutorsUserDataAccessObject = browseTutorsUserDataAccessObject;
+        this.browseTutorsDataAccessObject = browseTutorsUserDataAccessObject;
         this.browseTutorsPresenter = browseTutorsPresenter;
     }
 
     @Override
     public void execute(BrowseTutorsInputData browseTutorsInputData) {
         //all tutors in db
-        final List<Tutor> tutors = browseTutorsUserDataAccessObject.getTutors();
+        final List<Tutor> tutors = browseTutorsDataAccessObject.getTutors();
         //tutors that apply to filters
         final List<Tutor> filteredTutors = new ArrayList<>();
 
@@ -35,8 +35,8 @@ public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
             }
         }
 
-        //to put into output data, since entities can't go there
-        final List<Map<String, Map<String, Object>>> filteredTutorsDisplayInfo = new ArrayList<>();
+        //to put into output data, since entities can't go there **changed to map from list
+        final Map<String, Map<String, Object>> filteredTutorsDisplayInfo = new HashMap<>();
 
         //format info in tutor
         //could be better...maybe every attribute is its own output data field and the keys are usernames?
@@ -48,13 +48,15 @@ public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
             attributes.put("courses", tutor.getCourses());
             attributes.put("rating", tutor.getRating());
             attributes.put("rate", tutor.getRate());
-            Map<String, Map<String, Object>> tutorDisplayInfo = new HashMap<>();
-            tutorDisplayInfo.put("tutor", attributes);
-            filteredTutorsDisplayInfo.add(tutorDisplayInfo);
+            filteredTutorsDisplayInfo.put("tutor", attributes);
         }
 
-        final BrowseTutorsOutputData browseTutorsOutputData = new BrowseTutorsOutputData(filteredTutorsDisplayInfo);
-        //browseTutorsPresenter.prepareSuccessView(browseTutorsOutputData);
+        final String currentUserUsername = browseTutorsInputData.getCurrentUserUsername();
+
+        final BrowseTutorsOutputData browseTutorsOutputData = new BrowseTutorsOutputData(filteredTutorsDisplayInfo,
+                currentUserUsername, browseTutorsInputData.getRequiredPrograms(), browseTutorsInputData.getRequiredPrograms(),
+                browseTutorsInputData.getMinRating(), browseTutorsInputData.getMaxRate());
+        browseTutorsPresenter.prepareSuccessView(browseTutorsOutputData);
     }
 
     /**
