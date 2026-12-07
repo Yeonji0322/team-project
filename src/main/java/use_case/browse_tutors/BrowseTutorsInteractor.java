@@ -46,8 +46,8 @@ public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
             attributes.put("year", tutor.getYear());
             attributes.put("programs", tutor.getPrograms());
             attributes.put("courses", tutor.getCourses());
-            attributes.put("rating", tutor.getRating());
-            attributes.put("rate", tutor.getRate());
+            attributes.put("rating", Float.toString(tutor.getRating()));
+            attributes.put("rate", Float.toString(tutor.getRate()));
             filteredTutorsDisplayInfo.put("tutor", attributes);
         }
 
