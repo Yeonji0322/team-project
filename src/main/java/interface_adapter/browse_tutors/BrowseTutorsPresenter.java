@@ -2,6 +2,10 @@ package interface_adapter.browse_tutors;
 
 import use_case.browse_tutors.BrowseTutorsOutputBoundary;
 import use_case.browse_tutors.BrowseTutorsOutputData;
+import use_case.browse_tutors.TutorOutputData;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * the Presenter for the Browse Tutors Use Case
@@ -27,14 +31,35 @@ public class BrowseTutorsPresenter implements BrowseTutorsOutputBoundary {
         //update state with current user username
         browseTutorsState.setCurrentUserUsername(response.getCurrentUserUsername());
 
+        final List<TutorListElement> tutors = new ArrayList<>();
+        final List<String> tutorUsernames = new ArrayList<>();
+
+        //convert data in each tutor output data to strings, and make a list of their usernames
+        //to make sure the indexes match up
+        for (TutorOutputData tutor : response.getTutors()) {
+            //only converting attributes that aren't already strings
+            String year = Integer.toString(tutor.getYear());
+            String rating = Float.toString(tutor.getRating());
+            String rate =  Float.toString(tutor.getRate());
+
+            TutorListElement tutorListElement = new TutorListElement(
+                    tutor.getDisplayName(), year, tutor.getPrograms(), tutor.getCourses(),
+                    rating, rate);
+
+            tutors.add(tutorListElement);
+            tutorUsernames.add(tutor.getUsername());
+        }
+
         //update state with filtered tutors info
-        browseTutorsState.setFilteredTutorsDisplayInfo(response.getFilteredTutorsDisplayInfo());
+        browseTutorsState.setTutors(tutors);
+        browseTutorsState.setTutorUsernames(tutorUsernames);
 
         //update state with applied filters
         browseTutorsState.setRequiredPrograms(response.getRequiredPrograms());
         browseTutorsState.setRequiredCourses(response.getRequiredCourses());
-        browseTutorsState.setMinRating(response.getMinRating());
-        browseTutorsState.setMaxRate(response.getMaxRate());
+        //convert floats to strings before setting
+        browseTutorsState.setMinRating(Float.toString(response.getMinRating()));
+        browseTutorsState.setMaxRate(Float.toString(response.getMaxRate()));
 
         //notify state changed
         this.browseTutorsViewModel.notifyStateChanged();

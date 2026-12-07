@@ -1,22 +1,20 @@
 package use_case.browse_tutors;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public class BrowseTutorsOutputData {
-    private final Map<String, Map<String, Object>> filteredTutorsDisplayInfo;
+    private final List<TutorOutputData> tutors;
     private final String currentUserUsername;
     private final List<String> requiredPrograms;
     private final List<String> requiredCourses;
     private final float minRating;
     private final float maxRate;
 
-    public BrowseTutorsOutputData(Map<String, Map<String, Object>> filteredTutorsDisplayInfo,
+    public BrowseTutorsOutputData(List<TutorOutputData> tutors,
                                   String currentUserUsername,
-                                  List<String> requiredPrograms,List<String> requiredCourses,
+                                  List<String> requiredPrograms, List<String> requiredCourses,
                                   float minRating, float maxRate) {
-        this.filteredTutorsDisplayInfo = filteredTutorsDisplayInfo;
+        this.tutors = tutors;
         this.currentUserUsername = currentUserUsername;
         this.requiredPrograms = requiredPrograms;
         this.requiredCourses = requiredCourses;
@@ -24,8 +22,8 @@ public class BrowseTutorsOutputData {
         this.maxRate = maxRate;
     }
 
-    public Map<String, Map<String, Object>> getFilteredTutorsDisplayInfo() {
-        return filteredTutorsDisplayInfo;
+    public List<TutorOutputData> getTutors() {
+        return tutors;
     }
 
     public String getCurrentUserUsername() {
