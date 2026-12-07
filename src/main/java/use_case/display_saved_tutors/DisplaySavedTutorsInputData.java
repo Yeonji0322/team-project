@@ -1,7 +1,5 @@
 package use_case.display_saved_tutors;
 
-import java.util.List;
-
 /**
  * Input data for Browse Tutors Use Case
  */

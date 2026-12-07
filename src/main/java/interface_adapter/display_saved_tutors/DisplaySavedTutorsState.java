@@ -1,34 +1,30 @@
 package interface_adapter.display_saved_tutors;
 
-import java.util.Map;
+import interface_adapter.browse_tutors.TutorListElement;
+
+import java.util.List;
 
 /**
  * The State information representing the logged-in user, applied filters, and displayed tutors' usernames.
  */
 public class DisplaySavedTutorsState {
     //all tutors displayed
-    private Map<String, Map<String, Object>> savedTutorsDisplayInfo;
+    private List<TutorListElement> savedTutors;
+    private List<String> savedTutorUsernames;
 
-    //does this need a copy constructor?
-
-    public Map<String, Map<String, Object>> getSavedTutorsDisplayInfo() {
-        return savedTutorsDisplayInfo;
+    public List<TutorListElement> getTutors() {
+        return savedTutors;
     }
 
-    public void setSavedTutorsDisplayInfo(Map<String, Map<String, Object>> savedTutorsDisplayInfo) {
-        this.savedTutorsDisplayInfo = savedTutorsDisplayInfo;
+    public void setTutors(List<TutorListElement> savedTutors) {
+        this.savedTutors = savedTutors;
+    }
+
+    public List<String> getTutorUsernames() {
+        return savedTutorUsernames;
+    }
+
+    public void setTutorUsernames(List<String> savedTutorUsernames) {
+        this.savedTutorUsernames = savedTutorUsernames;
     }
 }
-/*
-    public LoggedInState(LoggedInState copy) {
-        username = copy.username;
-        password = copy.password;
-        passwordError = copy.passwordError;
-    }
-
-    // Because of the previous copy constructor, the default constructor must be explicit.
-    public LoggedInState() {
-
-    }
-
- */

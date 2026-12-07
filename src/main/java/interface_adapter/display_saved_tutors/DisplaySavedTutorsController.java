@@ -4,10 +4,10 @@ import use_case.display_saved_tutors.DisplaySavedTutorsInputBoundary;
 import use_case.display_saved_tutors.DisplaySavedTutorsInputData;
 
 public class DisplaySavedTutorsController {
-    private final DisplaySavedTutorsInputBoundary displaySavedTutorsUseCaseInteractor;
+    private final DisplaySavedTutorsInputBoundary displaySavedTutorInteractor;
 
     public DisplaySavedTutorsController(DisplaySavedTutorsInputBoundary displaySavedTutorsInputBoundary) {
-        this.displaySavedTutorsUseCaseInteractor = displaySavedTutorsInputBoundary;
+        this.displaySavedTutorInteractor = displaySavedTutorsInputBoundary;
     }
 
     /**
@@ -18,6 +18,6 @@ public class DisplaySavedTutorsController {
         final DisplaySavedTutorsInputData displaySavedTutorsInputData =
                 new DisplaySavedTutorsInputData(currentUserUsername);
 
-        displaySavedTutorsUseCaseInteractor.execute(displaySavedTutorsInputData);
+        displaySavedTutorInteractor.execute(displaySavedTutorsInputData);
     }
 }

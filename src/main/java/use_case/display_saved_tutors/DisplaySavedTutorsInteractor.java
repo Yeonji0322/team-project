@@ -3,10 +3,10 @@ package use_case.display_saved_tutors;
 import entity.Tutor;
 import entity.User;
 
+import use_case.browse_tutors.TutorOutputData;
+
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Interactor for Display Saved Tutors Use Case
@@ -32,24 +32,20 @@ public class DisplaySavedTutorsInteractor implements DisplaySavedTutorsInputBoun
         //current user's saved tutors
         final List<Tutor> savedTutors = currentUser.getSavedTutors();
 
-        //to put into output data, since entities can't go there **changed to map from list
-        final Map<String, Map<String, Object>> filteredTutorsDisplayInfo = new HashMap<>();
+        final List<TutorOutputData> tutorOutputDataList = new ArrayList<>();
 
-        //format info in tutor
-        //could be better...maybe every attribute is its own output data field and the keys are usernames?
         for (Tutor tutor : savedTutors) {
-            Map<String, Object> attributes = new HashMap<>();
-            attributes.put("display name", tutor.getTutorName());
-            attributes.put("year", tutor.getYear());
-            attributes.put("programs", tutor.getPrograms());
-            attributes.put("courses", tutor.getCourses());
-            attributes.put("rating", Float.toString(tutor.getRating()));
-            attributes.put("rate", Float.toString(tutor.getRate()));
-            filteredTutorsDisplayInfo.put("tutor", attributes);
+            //put data into a simplified tutor object to reach interface adapter layer
+            TutorOutputData tutorOutputData = new TutorOutputData(
+                    tutor.getUsername(), tutor.getTutorName(), tutor.getYear(), tutor.getPrograms(),
+                    tutor.getCourses(), tutor.getRating(), tutor.getRate());
+
+            //add individual tutor output data into use case output data object
+            tutorOutputDataList.add(tutorOutputData);
         }
 
         final DisplaySavedTutorsOutputData browseTutorsOutputData =
-                new DisplaySavedTutorsOutputData(filteredTutorsDisplayInfo, currentUserUsername);
+                new DisplaySavedTutorsOutputData(tutorOutputDataList, currentUserUsername);
 
         displaySavedTutorsPresenter.prepareSuccessView(browseTutorsOutputData);
     }
