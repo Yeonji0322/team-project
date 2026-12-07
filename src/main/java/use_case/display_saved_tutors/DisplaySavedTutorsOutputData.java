@@ -1,20 +1,21 @@
 package use_case.display_saved_tutors;
 
+import use_case.browse_tutors.TutorOutputData;
+
 import java.util.List;
-import java.util.Map;
 
 public class DisplaySavedTutorsOutputData {
-    private final Map<String, Map<String, Object>> savedTutorsDisplayInfo;
+    private final List<TutorOutputData> savedTutors;
     private final String currentUserUsername;
 
-    public DisplaySavedTutorsOutputData(Map<String, Map<String, Object>> filteredTutorsDisplayInfo,
+    public DisplaySavedTutorsOutputData(List<TutorOutputData> savedTutors,
                                         String currentUserUsername) {
-        this.savedTutorsDisplayInfo = filteredTutorsDisplayInfo;
+        this.savedTutors = savedTutors;
         this.currentUserUsername = currentUserUsername;
     }
 
-    public Map<String, Map<String, Object>> getSavedTutorsDisplayInfo() {
-        return savedTutorsDisplayInfo;
+    public List<TutorOutputData> getSavedTutors() {
+        return savedTutors;
     }
 
     public String getCurrentUserUsername() {

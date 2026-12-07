@@ -1,7 +1,12 @@
 package interface_adapter.display_saved_tutors;
 
+import interface_adapter.browse_tutors.TutorListElement;
+import use_case.browse_tutors.TutorOutputData;
 import use_case.display_saved_tutors.DisplaySavedTutorsOutputBoundary;
 import use_case.display_saved_tutors.DisplaySavedTutorsOutputData;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * the Presenter for the Browse Tutors Use Case
@@ -24,8 +29,28 @@ public class DisplaySavedTutorsPresenter implements DisplaySavedTutorsOutputBoun
     public void prepareSuccessView(DisplaySavedTutorsOutputData response) {
         final DisplaySavedTutorsState displaySavedTutorsState = displaySavedTutorsViewModel.getState();
 
-        //update state with filtered tutors info
-        displaySavedTutorsState.setSavedTutorsDisplayInfo(response.getSavedTutorsDisplayInfo());
+        final List<TutorListElement> tutors = new ArrayList<>();
+        final List<String> tutorUsernames = new ArrayList<>();
+
+        //convert data in each tutor output data to strings, and make a list of their usernames
+        //to make sure the indexes match up
+        for (TutorOutputData tutor : response.getSavedTutors()) {
+            //only converting attributes that aren't already strings
+            String year = Integer.toString(tutor.getYear());
+            String rating = Float.toString(tutor.getRating());
+            String rate = Float.toString(tutor.getRate());
+
+            TutorListElement tutorListElement = new TutorListElement(
+                    tutor.getDisplayName(), year, tutor.getPrograms(), tutor.getCourses(),
+                    rating, rate);
+
+            tutors.add(tutorListElement);
+            tutorUsernames.add(tutor.getUsername());
+        }
+
+        //update state with saved tutors info
+        displaySavedTutorsState.setTutors(tutors);
+        displaySavedTutorsState.setTutorUsernames(tutorUsernames);
 
         //notify state changed
         this.displaySavedTutorsViewModel.notifyStateChanged();
