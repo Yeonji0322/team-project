@@ -1,7 +1,7 @@
 package use_case.display_saved_tutors;
 
-import entity.Tutor;
-import entity.User;
+import entities.Tutor;
+import entities.User;
 
 import use_case.browse_tutors.TutorOutputData;
 

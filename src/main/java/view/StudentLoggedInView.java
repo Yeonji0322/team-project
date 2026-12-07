@@ -28,12 +28,14 @@ public class StudentLoggedInView extends JPanel implements StudentLoggedInViewMo
         JButton save = new JButton("Saved Tutors");
         save.setSize(30, 20);
         save.setAlignmentX(JComponent.CENTER_ALIGNMENT);
+        save.addActionListener(e -> loggedInController.switchToDisplaySavedTutorsView());
         panel.add(save);
         panel.add(Box.createRigidArea(new Dimension(0, 10)));
 
         JButton search = new JButton("Browse Tutors");
         search.setSize(30, 20);
         search.setAlignmentX(JComponent.CENTER_ALIGNMENT);
+        search.addActionListener(e -> loggedInController.switchToBrowseTutorsView());
         panel.add(search);
         panel.add(Box.createRigidArea(new Dimension(0, 10)));
 

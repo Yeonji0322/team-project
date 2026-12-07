@@ -29,14 +29,57 @@ Education
 ---
 ## User Stories
 ### User Story 1
+As a user, I would like to filter a list of tutors by attributes
+(e.g., price, average rating, courses, programs, subject areas, year of study, degree),
+so that I can limit my search to tutors that align with my needs.
 ### User Story 2
+As a user, I would like to view a detailed profile of a tutor, 
+so that I can easily find all relevant information to me.
 ### User Story 3
 ### User Story 4
 
 ---
 ## Use Cases
-### Use Case 1
-### Use Case 2
+### Use Case 2: Expand tutor's profile
+Primary actor: User searching for tutors
+
+Preconditions:
+- User is registered and logged in
+- User is viewing the list of tutors
+
+Trigger: User selects a button to expand a tutor's profile in the list
+
+Success outcome: Another window pops up which shows the selected tutor's full profile 
+with every detail the tutor wrote (including description and full completed course list) 
+in their profile visible to the user
+
+Main success scenario:
+1. User selects a tutor's profile in the list
+2. System opens the profile in another window, which includes all information the tutor provided
+
+Extensions:
+
+idk
+### Use Case 2: Browse list of tutors with filters
+Primary actor: User searching for tutors
+
+Preconditions:
+- User is registered and logged in
+- User has selected 0 or more filters
+
+Trigger: User clicks a button to open the tutors list, or to apply filters
+
+Success outcome: The preference is marked as selected and only tutors that align with it are shown in the list
+
+Main success scenario:
+1. User selects a preference from the options provided
+2. System shows the user that it has been selected
+3. System excludes all tutors that the preference does not apply to from the list that the user is shown
+
+Extensions:
+
+3a. The preference does not apply to any tutors.
+- i. System displays text telling the user there are no matches
 ### Use Case 3
 ### Use Case 4
 (Add additional use cases as needed.)
@@ -45,14 +88,18 @@ Education
 | Team Member | MVP Use Case |
 |-------------|--------------|
 | Alexandra | Use Case |
-| Alisia | Use Case |
+| Alisia | Use Case 1 |
 | Yeonji | Use Case |
 | Capucine | Use Case |
 ---
 ## Entities
 ### Entity 1
+User
 ### Entity 2
-(Add additional entities as needed.)
+Tutor
+### Entity 3
+Review
+
 ---
 ## API Usage
 **API Name:**
@@ -61,6 +108,7 @@ Education
 ---
 ## Design Diagrams
 ### UML Class Diagram
+[Entities UML Diagram](plantuml/entities.puml)
 ### Sequence Diagrams
 ---
 ## How to Run

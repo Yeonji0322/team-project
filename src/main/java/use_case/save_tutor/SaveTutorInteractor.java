@@ -1,7 +1,7 @@
 package use_case.save_tutor;
 
-import entity.Tutor;
-import entity.User;
+import entities.Tutor;
+import entities.User;
 
 /**
  * Interactor for Save Tutor Use Case
@@ -26,7 +26,7 @@ public class SaveTutorInteractor implements SaveTutorInputBoundary {
         }
         else {
             //return user by username
-            final User user = saveTutorDataAccessObject.getUser(tutorUsername);
+            final User user = saveTutorDataAccessObject.getUser(saveTutorInputData.getCurrentUserUsername());
 
             saveTutorDataAccessObject.addTutor(user, tutorUsername);
 

@@ -30,4 +30,8 @@ public class DisplaySavedTutorsViewModel {
                 listener.stateChanged();
             }
         }
+
+    public String getViewName() {
+        return VIEW_NAME;
+    }
 }

@@ -1,6 +1,6 @@
 package use_case.browse_tutors;
 
-import entity.Tutor;
+import entities.Tutor;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -20,37 +20,48 @@ public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
 
     @Override
     public void execute(BrowseTutorsInputData browseTutorsInputData) {
-        //all tutors in db
-        final List<Tutor> tutors = browseTutorsDataAccessObject.getTutors();
-        //tutors that apply to filters
-        final List<Tutor> filteredTutors = new ArrayList<>();
+        System.out.println("INTERACTOR EXECUTED");
 
-        //check all filters for all tutors, using helper methods
-        for (Tutor tutor : tutors) {
-            if ((this.checkPrograms(tutor, browseTutorsInputData)) && (this.checkCourses(tutor, browseTutorsInputData))
-            && (this.checkRating(tutor, browseTutorsInputData)) && (this.checkRate(tutor, browseTutorsInputData))) {
-                filteredTutors.add(tutor);
+        float maxRateFloat;
+        if (browseTutorsInputData.getMaxRate() == null) {
+            maxRateFloat = -1;
+        }
+        else if (!this.isFloat(browseTutorsInputData.getMaxRate())) {
+            browseTutorsPresenter.prepareFailView("Must be a numerical price in CAD.");
+        }
+        else {
+            //all tutors in db
+            final List<Tutor> tutors = browseTutorsDataAccessObject.getTutors();
+            //tutors that apply to filters
+            final List<Tutor> filteredTutors = new ArrayList<>();
+
+            //check all filters for all tutors, using helper methods
+            for (Tutor tutor : tutors) {
+                if ((this.checkPrograms(tutor, browseTutorsInputData)) && (this.checkCourses(tutor, browseTutorsInputData))
+                        && (this.checkRating(tutor, browseTutorsInputData)) && (this.checkRate(tutor, browseTutorsInputData))) {
+                    filteredTutors.add(tutor);
+                }
             }
+
+            final List<TutorOutputData> tutorOutputDataList = new ArrayList<>();
+
+            for (Tutor tutor : filteredTutors) {
+                //put data into a simplified tutor object to reach interface adapter layer
+                TutorOutputData tutorOutputData = new TutorOutputData(
+                        tutor.getUsername(), tutor.getTutorName(), tutor.getYear(), tutor.getPrograms(),
+                        tutor.getCourses(), tutor.getRating(), tutor.getRate());
+
+                //add individual tutor output data into use case output data object
+                tutorOutputDataList.add(tutorOutputData);
+            }
+
+            final String currentUserUsername = browseTutorsInputData.getCurrentUserUsername();
+
+            final BrowseTutorsOutputData browseTutorsOutputData = new BrowseTutorsOutputData(tutorOutputDataList,
+                    currentUserUsername, browseTutorsInputData.getRequiredPrograms(), browseTutorsInputData.getRequiredPrograms(),
+                    browseTutorsInputData.getMinRating(), Float.parseFloat(browseTutorsInputData.getMaxRate()));
+            browseTutorsPresenter.prepareSuccessView(browseTutorsOutputData);
         }
-
-        final List<TutorOutputData> tutorOutputDataList = new ArrayList<>();
-
-        for (Tutor tutor : filteredTutors) {
-            //put data into a simplified tutor object to reach interface adapter layer
-            TutorOutputData tutorOutputData = new TutorOutputData(
-                    tutor.getUsername(), tutor.getTutorName(), tutor.getYear(), tutor.getPrograms(),
-                    tutor.getCourses(), tutor.getRating(), tutor.getRate());
-
-            //add individual tutor output data into use case output data object
-            tutorOutputDataList.add(tutorOutputData);
-        }
-
-        final String currentUserUsername = browseTutorsInputData.getCurrentUserUsername();
-
-        final BrowseTutorsOutputData browseTutorsOutputData = new BrowseTutorsOutputData(tutorOutputDataList,
-                currentUserUsername, browseTutorsInputData.getRequiredPrograms(), browseTutorsInputData.getRequiredPrograms(),
-                browseTutorsInputData.getMinRating(), browseTutorsInputData.getMaxRate());
-        browseTutorsPresenter.prepareSuccessView(browseTutorsOutputData);
     }
 
     /**
@@ -58,6 +69,9 @@ public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
      */
 
     private boolean checkPrograms(Tutor tutor, BrowseTutorsInputData browseTutorsInputData) {
+        if (browseTutorsInputData.getRequiredPrograms().isEmpty()) {
+            return true;
+        }
         for (String requiredProgram : browseTutorsInputData.getRequiredPrograms()) {
             for (String tutorProgram : tutor.getPrograms()){
                 if (!(requiredProgram.equals(tutorProgram))) { return false; }
@@ -67,6 +81,9 @@ public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
     }
 
     private boolean checkCourses(Tutor tutor, BrowseTutorsInputData browseTutorsInputData) {
+        if (browseTutorsInputData.getRequiredCourses().isEmpty()) {
+            return true;
+        }
         for (String requiredCourse : browseTutorsInputData.getRequiredCourses()) {
             for (String tutorCourse : tutor.getCourses()){
                 if (!(requiredCourse.equals(tutorCourse))) { return false; }
@@ -80,9 +97,20 @@ public class BrowseTutorsInteractor implements  BrowseTutorsInputBoundary {
     }
 
     private boolean checkRate(Tutor tutor, BrowseTutorsInputData browseTutorsInputData) {
-        if (browseTutorsInputData.getMaxRate() < 0) { return true; }
+        float maxRate = Float.parseFloat(browseTutorsInputData.getMaxRate());
+        if (maxRate < 0) { return true; }
         else {
-            return (tutor.getRate() < browseTutorsInputData.getMaxRate());
+            return (tutor.getRate() < maxRate);
+        }
+    }
+
+    private boolean isFloat(String s) {
+        try {
+            Float.parseFloat(s);
+            return true;
+        }
+        catch (NumberFormatException e) {
+            return false;
         }
     }
 }

@@ -1,5 +1,6 @@
 package interface_adapter.expand_tutor_profile;
 
+import interface_adapter.ViewManagerModel;
 import use_case.expand_tutor_profile.ExpandTutorProfileOutputBoundary;
 import use_case.expand_tutor_profile.ExpandTutorProfileOutputData;
 
@@ -9,12 +10,12 @@ import use_case.expand_tutor_profile.ExpandTutorProfileOutputData;
 public class ExpandTutorProfilePresenter implements ExpandTutorProfileOutputBoundary {
     private final ExpandTutorProfileViewModel expandTutorProfileViewModel;
 
-    //this is to notify view changes
-    //private final ViewManagerModel viewManagerModel;
+    private final ViewManagerModel viewManagerModel;
 
-    public ExpandTutorProfilePresenter(ExpandTutorProfileViewModel expandTutorProfileViewModel) {
+    public ExpandTutorProfilePresenter(
+            ExpandTutorProfileViewModel expandTutorProfileViewModel, ViewManagerModel viewManagerModel) {
         this.expandTutorProfileViewModel = expandTutorProfileViewModel;
-        //add other attributes once pr approved, also add to parameters
+        this.viewManagerModel = viewManagerModel;
     }
 
     @Override
@@ -30,14 +31,14 @@ public class ExpandTutorProfilePresenter implements ExpandTutorProfileOutputBoun
         expandTutorProfileState.setDescription(response.getDescription());
         expandTutorProfileState.setContact(response.getContact());
 
+        expandTutorProfileState.setCurrentUserUsername(response.getCurrentUserUsername());
+        expandTutorProfileState.setTutorUsername(response.getTutorUsername());
+
         //notify state changed
         this.expandTutorProfileViewModel.notifyStateChanged();
 
-        //open tutor profile panel view
-        //add when view manager model added
-        //this.viewManagerModel.setState(BrowseTutorsViewModel.VIEW_NAME);
-        //this.viewManagerModel.notifyViewChanged();
-        //not sure if i need this?
+       this.viewManagerModel.setState(expandTutorProfileViewModel.VIEW_NAME);
+       this.viewManagerModel.notifyViewChanged();
     }
 
     @Override

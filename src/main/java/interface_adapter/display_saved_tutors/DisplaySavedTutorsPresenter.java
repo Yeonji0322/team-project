@@ -1,5 +1,6 @@
 package interface_adapter.display_saved_tutors;
 
+import interface_adapter.ViewManagerModel;
 import interface_adapter.browse_tutors.TutorListElement;
 import use_case.browse_tutors.TutorOutputData;
 import use_case.display_saved_tutors.DisplaySavedTutorsOutputBoundary;
@@ -13,16 +14,14 @@ import java.util.List;
  */
 public class DisplaySavedTutorsPresenter implements DisplaySavedTutorsOutputBoundary {
     private final DisplaySavedTutorsViewModel displaySavedTutorsViewModel;
-    //not sure if logged in state should be cleared, but that's what this would be for
-    //private final LoggedInViewModel loggedInViewModel;
 
-    //this is to notify view changes
-    //private final ViewManagerModel viewManagerModel;
+    private final ViewManagerModel viewManagerModel;
 
 
-    public DisplaySavedTutorsPresenter(DisplaySavedTutorsViewModel displaySavedTutorsViewModel) {
+    public DisplaySavedTutorsPresenter(
+            DisplaySavedTutorsViewModel displaySavedTutorsViewModel, ViewManagerModel viewManagerModel) {
         this.displaySavedTutorsViewModel = displaySavedTutorsViewModel;
-        //add other attributes once pr approved, also add to parameters
+        this.viewManagerModel = viewManagerModel;
     }
 
     @Override
@@ -48,17 +47,16 @@ public class DisplaySavedTutorsPresenter implements DisplaySavedTutorsOutputBoun
             tutorUsernames.add(tutor.getUsername());
         }
 
-        //update state with saved tutors info
+        //update state with saved tutors info and current user username
         displaySavedTutorsState.setTutors(tutors);
         displaySavedTutorsState.setTutorUsernames(tutorUsernames);
+        displaySavedTutorsState.setCurrentUserUsername(response.getCurrentUserUsername());
 
         //notify state changed
         this.displaySavedTutorsViewModel.notifyStateChanged();
 
-        //switch to browse tutors view
-        //add when view manager model added
-        //this.viewManagerModel.setState(BrowseTutorsViewModel.VIEW_NAME);
-        //this.viewManagerModel.notifyViewChanged();
+        this.viewManagerModel.setState(displaySavedTutorsViewModel.VIEW_NAME);
+        this.viewManagerModel.notifyViewChanged();
     }
 
     @Override

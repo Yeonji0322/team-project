@@ -30,4 +30,8 @@ public class ExpandTutorProfileViewModel {
             listener.stateChanged();
         }
     }
+
+    public String getViewName() {
+        return VIEW_NAME;
+    }
 }

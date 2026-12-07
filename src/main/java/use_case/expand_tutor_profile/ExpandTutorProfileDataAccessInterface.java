@@ -1,6 +1,6 @@
 package use_case.expand_tutor_profile;
 
-import entity.Tutor;
+import entities.Tutor;
 
 /**
  * DAO interface for Expand Tutor Profile Use Case

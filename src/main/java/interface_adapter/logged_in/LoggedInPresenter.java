@@ -1,6 +1,8 @@
 package interface_adapter.logged_in;
 
 import interface_adapter.ViewManagerModel;
+import interface_adapter.browse_tutors.BrowseTutorsViewModel;
+import interface_adapter.display_saved_tutors.DisplaySavedTutorsViewModel;
 import interface_adapter.profile_creation.ProfileCreationState;
 import interface_adapter.profile_creation.ProfileCreationViewModel;
 import use_case.logged_in.LoggedInOutputBoundary;
@@ -12,12 +14,19 @@ public class LoggedInPresenter implements LoggedInOutputBoundary {
     private final ViewManagerModel viewManagerModel;
     private final ProfileCreationViewModel profileCreationViewModel;
     private final TutorLoggedInViewModel tutorLoggedInViewModel;
+    private final BrowseTutorsViewModel  browseTutorsViewModel;
+    private final DisplaySavedTutorsViewModel displaySavedTutorsViewModel;
 
     public LoggedInPresenter(ViewManagerModel viewManagerModel,
-                                    ProfileCreationViewModel profileCreationViewModel, TutorLoggedInViewModel tutorLoggedInViewModel) {
+                                    ProfileCreationViewModel profileCreationViewModel,
+                             TutorLoggedInViewModel tutorLoggedInViewModel,
+                             BrowseTutorsViewModel browseTutorsViewModel,
+                             DisplaySavedTutorsViewModel displaySavedTutorsViewModel) {
         this.viewManagerModel = viewManagerModel;
         this.profileCreationViewModel = profileCreationViewModel;
         this.tutorLoggedInViewModel = tutorLoggedInViewModel;
+        this.browseTutorsViewModel = browseTutorsViewModel;
+        this.displaySavedTutorsViewModel = displaySavedTutorsViewModel;
     }
 
     @Override
@@ -44,6 +53,16 @@ public class LoggedInPresenter implements LoggedInOutputBoundary {
         profileCreationViewModel.notifyStateChanged();
 
         viewManagerModel.setState(profileCreationViewModel.getViewName());
+        viewManagerModel.notifyViewChanged();
+    }
+
+    public void switchToBrowseTutorsView() {
+        viewManagerModel.setState(browseTutorsViewModel.getViewName());
+        viewManagerModel.notifyViewChanged();
+    }
+
+    public void switchToDisplaySavedTutorsView() {
+        viewManagerModel.setState(displaySavedTutorsViewModel.getViewName());
         viewManagerModel.notifyViewChanged();
     }
 

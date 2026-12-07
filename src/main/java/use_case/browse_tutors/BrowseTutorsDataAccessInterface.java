@@ -1,6 +1,6 @@
 package use_case.browse_tutors;
 
-import entity.Tutor;
+import entities.Tutor;
 
 import java.util.List;
 

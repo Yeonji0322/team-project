@@ -1,6 +1,6 @@
 package use_case.expand_tutor_profile;
 
-import entity.Tutor;
+import entities.Tutor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +26,8 @@ public class ExpandTutorProfileInteractor implements ExpandTutorProfileInputBoun
 
         ExpandTutorProfileOutputData outputData = new ExpandTutorProfileOutputData(
                 tutor.getTutorName(), tutor.getPrograms(), tutor.getYear(), tutor.getRate(), tutor.getCourses(),
-                tutor.getDescription(), tutor.getContact());
+                tutor.getDescription(), tutor.getContact(), expandTutorProfileInputData.getCurrentUserUsername(),
+                expandTutorProfileInputData.getTutorUsername());
 
         expandTutorProfilePresenter.prepareSuccessView(outputData);
     }

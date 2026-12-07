@@ -11,6 +11,16 @@ public class DisplaySavedTutorsState {
     //all tutors displayed
     private List<TutorListElement> savedTutors;
     private List<String> savedTutorUsernames;
+    //current user username
+    private String currentUserUsername;
+
+    public String getCurrentUserUsername() {
+        return currentUserUsername;
+    }
+
+    public void setCurrentUserUsername(String currentUserUsername) {
+        this.currentUserUsername = currentUserUsername;
+    }
 
     public List<TutorListElement> getTutors() {
         return savedTutors;

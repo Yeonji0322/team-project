@@ -1,6 +1,6 @@
 package use_case.save_tutor;
 
-import entity.User;
+import entities.User;
 
 /**
  * DAO interface for Save Tutor Use Case

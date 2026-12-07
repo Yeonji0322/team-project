@@ -8,13 +8,13 @@ import java.util.List;
 public class BrowseTutorsInputData {
     private final List<String> requiredPrograms;
     private final List<String> requiredCourses;
-    private final float minRating;
-    private final float maxRate;
+    private final int minRating;
+    private final String maxRate;
     //to keep track of current user for saving tutors from browse tutors
     private final String currentUserUsername;
 
     public BrowseTutorsInputData(List<String> requiredPrograms, List<String> requiredCourses,
-                                 float minRating, float maxRate,  String currentUserUsername) {
+                                 int minRating, String maxRate,  String currentUserUsername) {
         this.requiredPrograms = requiredPrograms;
         this.requiredCourses = requiredCourses;
         this.minRating = minRating;
@@ -30,11 +30,11 @@ public class BrowseTutorsInputData {
         return requiredCourses;
     }
 
-    float getMinRating() {
+    int getMinRating() {
         return minRating;
     }
 
-    float getMaxRate() {
+    String getMaxRate() {
         return maxRate;
     }
 

@@ -32,5 +32,7 @@ public class User {
 
     public void addSavedTutor(Tutor tutor) {this.saved_tutors.add(tutor);}
 
+    public void removeSavedTutor(Tutor tutor) {this.saved_tutors.remove(tutor);}
+
     // still need to add remove saved tutor!
 }

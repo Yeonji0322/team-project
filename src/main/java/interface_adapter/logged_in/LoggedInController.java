@@ -17,4 +17,12 @@ public class LoggedInController {
     public void switchToEditProfileView() {
         interactor.switchToEditProfileView();
     }
+
+    public void switchToBrowseTutorsView() {
+        interactor.switchToBrowseTutorsView();
+    }
+
+    public void switchToDisplaySavedTutorsView() {
+        interactor.switchToDisplaySavedTutorsView();
+    }
 }

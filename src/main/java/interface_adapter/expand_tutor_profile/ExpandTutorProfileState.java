@@ -14,8 +14,36 @@ public class ExpandTutorProfileState {
     private String description;
     private String contact;
 
+    private boolean saved;
     private String successMessage;
     private String notFoundError;
+
+    private String currentUserUsername;
+    private String tutorUsername;
+
+    public void setTutorUsername(String tutorUsername) {
+        this.tutorUsername = tutorUsername;
+    }
+
+    public String getTutorUsername() {
+        return tutorUsername;
+    }
+
+    public void setCurrentUserUsername(String currentUserUsername) {
+        this.currentUserUsername = currentUserUsername;
+    }
+
+    public String getCurrentUserUsername() {
+        return currentUserUsername;
+    }
+
+   public void setSaved(boolean saved) {
+       this.saved = saved;
+   }
+
+   public boolean isSaved() {
+       return saved;
+   }
 
     public String getSuccessMessage() {
         return successMessage;

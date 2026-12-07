@@ -15,7 +15,7 @@ public class SaveTutorController {
      * @param currentUserUsername the username of the current user
      * @param tutorUsername the username of the tutor to save
      */
-    public void execute(String tutorUsername) {
+    public void execute(String currentUserUsername, String tutorUsername) {
         final SaveTutorInputData saveTutorInputData =
                 new SaveTutorInputData(currentUserUsername, tutorUsername);
 

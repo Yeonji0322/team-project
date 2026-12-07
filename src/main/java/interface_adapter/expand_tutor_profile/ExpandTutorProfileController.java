@@ -12,11 +12,12 @@ public class ExpandTutorProfileController {
 
     /**
      * Executes Expand Tutor Profile Use Case
+     * @param currentUserUsername username of the current user
      * @param tutorUsername the username of the tutor to open the profile of
      */
-    public void execute(String tutorUsername) {
+    public void execute(String currentUserUsername, String tutorUsername) {
         final ExpandTutorProfileInputData expandTutorProfileInputData =
-                new ExpandTutorProfileInputData(tutorUsername);
+                new ExpandTutorProfileInputData(currentUserUsername, tutorUsername);
 
         expandTutorProfileInteractor.execute(expandTutorProfileInputData);
     }

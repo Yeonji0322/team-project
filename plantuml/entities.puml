@@ -1,0 +1,69 @@
+@startuml
+
+interface IUser {
+   getUsername(): String
+   getPassword(): String
+   getSavedTutors(): List<Tutor>
+   setUsername(username: String)
+   setPassword(password: String)
+   addSavedTutor(tutor: Tutor)
+   removedSavedTutor(tutor: Tutor)
+}
+
+class User {
+   username: String
+   password: String
+   savedTutors: List<Tutor>
+}
+
+class Tutor {
+   name: String
+   year: int
+   degree: String
+   startingRate: float
+   programs: List<String>
+   coursesTaken: Map<String, int>
+   getName(): String
+   getYear(): int
+   getDegree(): String
+   getStartingRate(): int
+   getPrograms(): List<String>
+   getCoursesTaken(): Map<String, int>
+   setName(name: String)
+   setYear(year: int)
+   setDegree(degree: String)
+   setStartingRate(rate: int)
+   addProgram(program: String)
+   removeProgram(program: String)
+   addCourseTaken(course: String, grade: int)
+   removeCourseTaken(course: String)
+}
+
+note bottom of Tutor {
+   I thought a Map would be ok for coursesTaken since I think we would
+   only be either displaying all of them or for checking if a course is
+   in one. To limit the number displayed we would need to do a for loop.
+   Another option is to have a Course entity as well
+}
+
+class Review {
+   rating: int
+   contents: String
+   reviewer: Student
+   tutor: Tutor
+   getRating(): int
+   getContents(): String
+   getReviewer(): User
+   getTutor(): Tutor
+   setRating(rating: int)
+   setContents(contents: String)
+   setReviewer(reviewer: User)
+   setTutor(tutor: Tutor)
+}
+
+note "inhereted methods/attributes not written" as N1
+
+IUser <|.. User
+User <|-- Tutor
+
+@enduml

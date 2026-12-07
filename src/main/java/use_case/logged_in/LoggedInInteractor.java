@@ -14,4 +14,10 @@ public class LoggedInInteractor implements LoggedInInputBoundary {
     public void switchToEditProfileView() {
         presenter.switchToEditProfileView();
     }
+    public void switchToBrowseTutorsView() {
+        presenter.switchToBrowseTutorsView();
+    }
+    public void switchToDisplaySavedTutorsView() {
+        presenter.switchToDisplaySavedTutorsView();
+    }
 }

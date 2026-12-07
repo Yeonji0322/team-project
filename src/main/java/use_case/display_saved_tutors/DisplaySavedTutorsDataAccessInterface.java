@@ -1,6 +1,6 @@
 package use_case.display_saved_tutors;
 
-import entity.User;
+import entities.User;
 
 /**
  * DAO interface for Display Saved Tutors Use Case

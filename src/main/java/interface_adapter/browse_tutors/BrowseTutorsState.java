@@ -20,6 +20,16 @@ public class BrowseTutorsState {
     //need list of tutor usernames for lookup later
     private List<String> tutorUsernames;
 
+    private String notFloatError;
+
+    public String getNotFloatError() {
+        return notFloatError;
+    }
+
+    public void setNotFloatError(String notFloatError) {
+        this.notFloatError = notFloatError;
+    }
+
     public String getCurrentUserUsername() {
         return currentUserUsername;
     }

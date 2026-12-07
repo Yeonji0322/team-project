@@ -11,9 +11,13 @@ public class ExpandTutorProfileOutputData {
     private final String description;
     private final String contact;
 
+    private final String currentUserUsername;
+    private final String tutorUsername;
+
    public ExpandTutorProfileOutputData(
            String displayName, List<String> programs, int year, float rate,
-           List<String> courses, String description, String contact) {
+           List<String> courses, String description, String contact,
+           String currentUserUsername, String tutorUsername) {
        this.displayName = displayName;
        this.programs = programs;
        this.year = year;
@@ -21,6 +25,17 @@ public class ExpandTutorProfileOutputData {
        this.courses = courses;
        this.description = description;
        this.contact = contact;
+
+       this.currentUserUsername = currentUserUsername;
+       this.tutorUsername = tutorUsername;
+   }
+
+   public String getCurrentUserUsername() {
+       return currentUserUsername;
+   }
+
+   public String getTutorUsername() {
+       return tutorUsername;
    }
 
    public String getDisplayName() {

@@ -1,5 +1,6 @@
 package interface_adapter.save_tutor;
 
+import interface_adapter.ViewManagerModel;
 import interface_adapter.expand_tutor_profile.ExpandTutorProfileState;
 import interface_adapter.expand_tutor_profile.ExpandTutorProfileViewModel;
 import use_case.save_tutor.SaveTutorOutputBoundary;
@@ -11,12 +12,12 @@ import use_case.save_tutor.SaveTutorOutputData;
 public class SaveTutorPresenter implements SaveTutorOutputBoundary {
     private final ExpandTutorProfileViewModel expandTutorProfileViewModel;
 
-    //this is to notify view changes
-    //private final ViewManagerModel viewManagerModel;
+    private final ViewManagerModel viewManagerModel;
 
-    public SaveTutorPresenter(ExpandTutorProfileViewModel saveTutorViewModel) {
+    public SaveTutorPresenter(
+            ExpandTutorProfileViewModel saveTutorViewModel,  ViewManagerModel viewManagerModel) {
         this.expandTutorProfileViewModel = saveTutorViewModel;
-        //add other attributes once pr approved, also add to parameters
+        this.viewManagerModel = viewManagerModel;
     }
 
     @Override
@@ -25,15 +26,14 @@ public class SaveTutorPresenter implements SaveTutorOutputBoundary {
 
         //update saveTutorState with tutor username to display in confirmation message
         expandTutorProfileState.setSuccessMessage(response.getSuccessMessage());
+        //update state that this tutor has been saved
+        expandTutorProfileState.setSaved(true);
 
         //notify state changed
         this.expandTutorProfileViewModel.notifyStateChanged();
 
-        //open tutor profile panel view
-        //add when view manager model added
-        //this.viewManagerModel.setState(BrowseTutorsViewModel.VIEW_NAME);
-        //this.viewManagerModel.notifyViewChanged();
-        //not sure if i need this?
+        this.viewManagerModel.setState(expandTutorProfileViewModel.VIEW_NAME);
+        this.viewManagerModel.notifyViewChanged();
     }
 
     @Override
