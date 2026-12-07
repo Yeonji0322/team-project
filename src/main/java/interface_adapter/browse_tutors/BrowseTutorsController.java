@@ -6,10 +6,10 @@ import use_case.browse_tutors.BrowseTutorsInputData;
 import java.util.List;
 
 public class BrowseTutorsController {
-    private final BrowseTutorsInputBoundary browseTutorsUseCaseInteractor;
+    private final BrowseTutorsInputBoundary browseTutorsInteractor;
 
-    public  BrowseTutorsController(BrowseTutorsInputBoundary browseTutorsUseCaseInteractor) {
-        this.browseTutorsUseCaseInteractor = browseTutorsUseCaseInteractor;
+    public  BrowseTutorsController(BrowseTutorsInputBoundary browseTutorsInteractor) {
+        this.browseTutorsInteractor = browseTutorsInteractor;
     }
 
     /**
@@ -26,6 +26,6 @@ public class BrowseTutorsController {
                 requiredPrograms, requiredCourses, Float.parseFloat(minRating),
                 Float.parseFloat(maxRate), currentUserUsername);
 
-        browseTutorsUseCaseInteractor.execute(browseTutorsInputData);
+        browseTutorsInteractor.execute(browseTutorsInputData);
     }
 }

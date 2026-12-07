@@ -1,7 +1,6 @@
 package interface_adapter.browse_tutors;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * The State information representing the logged-in user, applied filters, and displayed tutors' usernames.
@@ -13,13 +12,13 @@ public class BrowseTutorsState {
     //filters
     private List<String> requiredPrograms;
     private List<String> requiredCourses;
-    private float minRating;
-    private float maxRate;
+    private String minRating;
+    private String maxRate;
 
     //all tutors displayed
-    private Map<String, Map<String, Object>> filteredTutorsDisplayInfo;
-
-    //does this need a copy constructor?
+    private List<TutorListElement> tutors;
+    //need list of tutor usernames for lookup later
+    private List<String> tutorUsernames;
 
     public String getCurrentUserUsername() {
         return currentUserUsername;
@@ -45,38 +44,35 @@ public class BrowseTutorsState {
         this.requiredCourses = requiredCourses;
     }
 
-    public float getMinRating() {
+    public String getMinRating() {
         return minRating;
     }
 
-    public void setMinRating(float minRating) {
+    public void setMinRating(String minRating) {
         this.minRating = minRating;
     }
 
-    public float getMaxRate() {
+    public String getMaxRate() {
         return maxRate;
     }
 
-    public void setMaxRate(float maxRate) {
+    public void setMaxRate(String maxRate) {
         this.maxRate = maxRate;
     }
 
-    public Map<String, Map<String, Object>> getFilteredTutorsDisplayInfo() {
-        return filteredTutorsDisplayInfo;
+    public List<TutorListElement> getTutors() {
+        return tutors;
     }
 
-    public void setFilteredTutorsDisplayInfo(Map<String, Map<String, Object>> filteredTutorsDisplayInfo) {
-        this.filteredTutorsDisplayInfo = filteredTutorsDisplayInfo;
+    public void setTutors(List<TutorListElement> tutors) {
+        this.tutors = tutors;
+    }
+
+    public List<String> getTutorUsernames() {
+        return tutorUsernames;
+    }
+
+    public void setTutorUsernames(List<String> tutorUsernames) {
+        this.tutorUsernames = tutorUsernames;
     }
 }
-/*
-    public LoggedInState(LoggedInState copy) {
-        username = copy.username;
-        password = copy.password;
-        passwordError = copy.passwordError;
-    }
-
-    // Because of the previous copy constructor, the default constructor must be explicit.
-    public LoggedInState() {
-
-    }
