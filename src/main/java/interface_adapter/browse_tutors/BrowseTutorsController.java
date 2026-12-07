@@ -21,9 +21,10 @@ public class BrowseTutorsController {
      * @param currentUserUsername the username of the current user
      */
     public void execute(List<String> requiredPrograms, List<String> requiredCourses,
-                        float minRating, float maxRate, String currentUserUsername) {
+                        String minRating, String maxRate, String currentUserUsername) {
         final BrowseTutorsInputData browseTutorsInputData = new BrowseTutorsInputData(
-                requiredPrograms, requiredCourses, minRating, maxRate, currentUserUsername);
+                requiredPrograms, requiredCourses, Float.parseFloat(minRating),
+                Float.parseFloat(maxRate), currentUserUsername);
 
         browseTutorsUseCaseInteractor.execute(browseTutorsInputData);
     }
